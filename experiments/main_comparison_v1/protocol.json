@@ -1,0 +1,95 @@
+{
+  "protocol_id": "main-comparison-v1",
+  "date_local": "2026-10-26",
+  "timezone": "America/Fortaleza",
+  "diagnostics_status": "closed",
+  "execution_status": "not_started",
+  "question": "Compare fixed classifier families for negative/positive EEG transfer DEAP-to-SEED and SEED-to-DEAP without target calibration or adaptation.",
+  "directions": ["deap-to-seed", "seed-to-deap"],
+  "datasets": {
+    "DEAP": {"participants": 32, "windows": 74240, "label_directory": "data/DEAP/recovered-labels-v1", "negative_rule": "valence <= 4.5", "positive_rule": "valence > 4.5"},
+    "SEED": {"participants": 15, "windows": 102600, "keep_preprocessed_labels": [0, 2], "binary_mapping": {"0": 0, "2": 1}, "all_sessions_grouped_by_participant": true}
+  },
+  "features": {
+    "representation": "existing_published_PSD",
+    "dimensions": 160,
+    "layout": "32 channels x 5 bands; channel-major",
+    "channel_order": "DEAP anatomical order; apply domain_alignment.align_features(order='deap') to SEED in both directions",
+    "normalization": ["per-window minmax [-1,1] using transfer_evaluation.normalize_features", "StandardScaler fit on training participants only"],
+    "source_scaler_applied_unchanged_to_validation_and_target": true,
+    "recompute_spectral_features": false,
+    "invalid_values": "fail; no silent imputation or row deletion"
+  },
+  "validation": {
+    "folds": 3,
+    "split_seed": 20261028,
+    "split_method": "RandomState(seed).permutation(ordered participant IDs), numpy.array_split into 3 validation folds; complement is training",
+    "group": "participant; all trials, windows and SEED sessions together",
+    "selection_metric": "mean per-participant balanced accuracy over all out-of-fold source predictions, then average selection seeds",
+    "selection_seeds_stochastic": [8, 18],
+    "deterministic_fit_seed": 8,
+    "tie_tolerance": 0.000001,
+    "tie_break": "first candidate in listed order; for same MLP candidate earliest epoch",
+    "nested_cv": false,
+    "report_cv_as": "source model-selection performance, not unbiased held-out estimate"
+  },
+  "models": [
+    {"id": "majority", "family": "source-majority constant", "candidates": [{}], "selection": false, "tie_class": 0, "stochastic": false},
+    {"id": "logistic", "family": "sklearn.linear_model.LogisticRegression", "stochastic": false, "fixed": {"solver": "lbfgs", "class_weight": "balanced", "max_iter": 2000, "tol": 0.0001, "fit_intercept": true}, "candidates": [{"C": 0.01}, {"C": 0.1}, {"C": 1.0}]},
+    {"id": "linear_svm", "family": "sklearn.svm.LinearSVC", "stochastic": false, "fixed": {"penalty": "l2", "loss": "squared_hinge", "dual": "auto", "class_weight": "balanced", "max_iter": 20000, "tol": 0.0001, "fit_intercept": true}, "candidates": [{"C": 0.01}, {"C": 0.1}, {"C": 1.0}]},
+    {"id": "random_forest", "family": "sklearn.ensemble.RandomForestClassifier", "stochastic": true, "fixed": {"n_estimators": 300, "criterion": "gini", "max_features": "sqrt", "min_samples_leaf": 5, "bootstrap": true, "class_weight": "balanced", "n_jobs": 4}, "candidates": [{"max_depth": 12}, {"max_depth": null}]},
+    {"id": "mlp", "family": "separate PyTorch source-only MLP", "stochastic": true,
+     "fixed": {"input_dim": 160, "hidden_dims": [128, 64], "output_logits": 2, "activation": "ReLU", "dropout_after_each_hidden": 0.2, "batch_normalization": false, "optimizer": "Adam", "weight_decay": 0.0005, "batch_size": 256, "epochs_max": 30, "loss": "CrossEntropyLoss with training-only inverse class-frequency weights", "shuffle_each_epoch": true, "drop_last": false, "gradient_clipping": false},
+     "candidates": [{"learning_rate": 0.001}, {"learning_rate": 0.0003}],
+     "epoch_selection": "evaluate epochs 1..30 on source validation; select one candidate and one common epoch by all-participant OOF mean across folds and selection seeds; refit all source for exactly that epoch count"}
+  ],
+  "class_weight_formula": "n_training_windows / (2 * n_training_windows_of_class); derived separately in each fold and final refit",
+  "final_fit": {
+    "all_source_participants": true,
+    "seeds_stochastic": [8, 18, 28, 38, 48],
+    "repetitions_deterministic": 1,
+    "reuse_previous_checkpoints": false,
+    "target_labels_in_fit_or_selection": false,
+    "threshold": "binary decision 0 for LinearSVC margin; argmax of [negative,positive] otherwise; ties class0; no threshold tuning",
+    "linear_svm_probability_calibration": false
+  },
+  "evaluation_gate": {
+    "freeze_both_directions_before_any_new_target_score": true,
+    "all_models_and_scalers_and_epochs_and_seeds_locked": true,
+    "target_predictions_saved_before_scoring": true,
+    "target_labels_evaluation_only": true,
+    "target_class_membership_filter_allowed": "fixed negative/positive cohort construction only",
+    "target_adaptation": false,
+    "target_normalization_fit": false,
+    "target_calibration": false,
+    "pc_tta": false,
+    "retune_after_target_scores": false
+  },
+  "metrics": {
+    "primary": "mean per-target-participant balanced accuracy by window",
+    "secondary": ["pooled window accuracy", "pooled window balanced accuracy", "pooled window macro-F1", "per-participant accuracy, balanced accuracy and macro-F1", "per-class recall", "confusion matrices", "positive prediction fraction", "fit time", "prediction time", "peak memory where measurable"],
+    "macro_f1_labels": [0, 1],
+    "single_class_evaluation_BA": "null; report eligibility; never choose test people to force class balance",
+    "trial_metrics_in_main_ranking": false,
+    "seed_summary": "mean and sample SD for stochastic models; one result and SD not-applicable for deterministic models",
+    "paired_contrasts": "every learned model versus majority; SVM, RF and MLP versus logistic, separately by direction",
+    "participant_bootstrap": {"repetitions": 10000, "seed": 20261028, "interval": [2.5, 97.5], "method": "average metric over model seeds within participant first; paired resampling of participant IDs; descriptive conditional interval, not window-level inference"},
+    "p_values": false,
+    "shared_stimuli_dependence_acknowledged": true
+  },
+  "budget": {
+    "selection_fits_per_direction": {"logistic": 9, "linear_svm": 9, "random_forest": 12, "mlp": 12},
+    "final_learned_fits_per_direction": 12,
+    "majority_fits_per_direction": 1,
+    "total_fit_calls_two_directions_including_majority": 110,
+    "search_expansion": false,
+    "parallel_gpu_jobs": 1,
+    "max_cpu_threads": 4,
+    "nonconvergence_policy": "mark candidate failed with logs; do not expand grid or iterations; a candidate missing any planned fold/seed is ineligible; report failed models if no candidate remains",
+    "final_failure_policy": "report missing planned seeds/model failure; no post-target replacement; do not call incomplete run complete"
+  },
+  "environment": {"python": "3.10.12", "numpy": "1.26.4", "scikit-learn": "1.5.2", "scipy": "1.13.1", "torch": "2.3.1+cu121"},
+  "historical_results": "context only; published UDA and personal calibration are separate protocols, not entries in controlled main ranking",
+  "stop_rule": "finish planned source selection, locked final fits, one target evaluation and report; low target performance does not trigger additional diagnostics or search",
+  "changes": "preserve v1; document a versioned amendment before target scoring for material changes; after target scoring any new variant is a separate exploratory experiment"
+}

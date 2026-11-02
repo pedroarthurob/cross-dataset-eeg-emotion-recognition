@@ -1,0 +1,130 @@
+{
+  "id": "mixing-robustness-v1",
+  "exploratory_after_main_comparison": true,
+  "development_participants": {
+    "DEAP": [
+      "16",
+      "23",
+      "07",
+      "15",
+      "05",
+      "18",
+      "09",
+      "10",
+      "03",
+      "29",
+      "02",
+      "01",
+      "12",
+      "17",
+      "24",
+      "14",
+      "06",
+      "28",
+      "26",
+      "22",
+      "31",
+      "21",
+      "11",
+      "13",
+      "20",
+      "30"
+    ],
+    "SEED": [
+      "1",
+      "8",
+      "12",
+      "9",
+      "7",
+      "6",
+      "15",
+      "5",
+      "11",
+      "13",
+      "4",
+      "14"
+    ]
+  },
+  "excluded_original_test": {
+    "DEAP": [
+      "19",
+      "08",
+      "27",
+      "25",
+      "32",
+      "04"
+    ],
+    "SEED": [
+      "3",
+      "2",
+      "10"
+    ]
+  },
+  "partition_seeds": [
+    2026110201,
+    2026110202,
+    2026110203
+  ],
+  "conditions": [
+    "deap_equal",
+    "seed_equal",
+    "mixed_equal"
+  ],
+  "initialization_seeds": [
+    8,
+    18
+  ],
+  "learning_rates": [
+    0.001,
+    0.0003
+  ],
+  "epochs": 30,
+  "sampling_seed": 20261029,
+  "model": {
+    "id": "mlp",
+    "family": "PyTorch supervised MLP; identical across training conditions",
+    "stochastic": true,
+    "fixed": {
+      "input_dim": 160,
+      "hidden_dims": [
+        128,
+        64
+      ],
+      "output_logits": 2,
+      "activation": "ReLU",
+      "dropout_after_each_hidden": 0.2,
+      "batch_normalization": false,
+      "optimizer": "Adam",
+      "weight_decay": 0.0005,
+      "batch_size": 256,
+      "epochs_max": 30,
+      "loss": "CrossEntropyLoss with training-only inverse class-frequency weights",
+      "shuffle_each_epoch": true,
+      "drop_last": false,
+      "gradient_clipping": false
+    },
+    "candidates": [
+      {
+        "learning_rate": 0.001
+      },
+      {
+        "learning_rate": 0.0003
+      }
+    ],
+    "epoch_selection": "one epoch maximizing common development validation score across folds/seeds; same epoch for all final seeds"
+  },
+  "environment": {
+    "python": "3.10.12",
+    "numpy": "1.26.4",
+    "scikit-learn": "1.5.2",
+    "scipy": "1.13.1",
+    "torch": "2.3.1+cu121"
+  },
+  "planned_fits": 108,
+  "primary_epoch": 30,
+  "selection": "No LR, epoch or partition selection; report both LRs separately",
+  "test_policy": "No original held-out examples or predictions loaded for training or evaluation",
+  "summary": "Average seeds within person; OOF mean persons per bank per partition; paired mixture contrasts; descriptive across repeated same people",
+  "max_cpu_threads": 4,
+  "parallel_gpu_jobs": 1
+}

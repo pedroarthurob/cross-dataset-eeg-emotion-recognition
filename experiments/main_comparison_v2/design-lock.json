@@ -1,0 +1,13 @@
+{
+  "training_started_at_freeze": false,
+  "files": {
+    "experiments/main_comparison_v2/prepare.py": "53341e38cefde5c29dffb82a7d38afb3d1a7876deca1ab9d33f57ca631dc6ffd",
+    "experiments/main_comparison_v2/run.py": "946742406ba6a8140d6ce1a54305a90357270c4262236a2d5a69ba8051bf4f2b",
+    "experiments/main_comparison_v2/test_protocol.py": "0781dd448b266e8b148de278cc51d33d6ebf18601b0c1b5e5e4f1837e957f731",
+    "experiments/main_comparison_v2/README.md": "41c2c51e3cb0e7ebc2aae74fe5cb1572226f686fa85e9f7a043ca142a426bcc4",
+    "experiments/main_comparison_v2/protocol.json": "c3065281e494eae84fd6a2f64269bff0e7a0a24afbcac617f667643249f35248",
+    "experiments/main_comparison_v2/splits.json": "edc935a6597922d5a5ba2cb59b8dfdf1e8ff0b3b0de2c42e1f2c87202db3ad6d",
+    "docs/main-comparison-protocol-v2.md": "7ae378be40653f1d926ff575d7dd70050e7791cf3e9f8c3260db5f508b7f58f9",
+    "diagnostics/main-comparison-v1-plan/input-reference.json": "dc97174e09e0a3eb031ac4bfb3263077efca3c45ae87055ca3b6bac3fb9f0b33"
+  }
+}

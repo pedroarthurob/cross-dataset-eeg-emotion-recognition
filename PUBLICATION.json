@@ -1,0 +1,16 @@
+{
+  "upstream": "https://github.com/RyersonMultimediaLab/EmotionRecognitionUDA",
+  "source_commit": "bb6cff9cd7dadf98d1fca07522eafbedc9620939",
+  "source_branch": "reproducao/artigo",
+  "working_tree_changes_included": true,
+  "prepared_on": "2026-11-02",
+  "history_policy": "New history; original local history preserved because it contains datasets",
+  "excluded": [
+    "datasets",
+    "training artifacts",
+    "per-window predictions",
+    "logs",
+    "virtual environments",
+    "local exports"
+  ]
+}

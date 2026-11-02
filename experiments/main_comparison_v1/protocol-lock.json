@@ -1,0 +1,14 @@
+{
+  "protocol_id": "main-comparison-v1",
+  "frozen_utc": "2026-10-27T00:47:16.953751+00:00",
+  "training_started": false,
+  "artifacts": {
+    "experiments/main_comparison_v1/protocol.json": "a0de09507cce3c4d62de62ba24b62a6412f76f8fd476a61192be99f02225d3fe",
+    "experiments/main_comparison_v1/splits.json": "309f09e60c9190a99cf2eaadaafbf833e42eb6fc36cfd04cea509cba80d6bd82",
+    "experiments/main_comparison_v1/prepare_protocol.py": "35cedb1dc5b72aff3d16648ca352f1733fa0b1fedb4668054d44d01619616050",
+    "experiments/main_comparison_v1/README.md": "f892ab29480e0824be2679e5fa38696530cdd6f9b1af12ce8a0478bfd419a119",
+    "docs/main-comparison-protocol-v1.md": "ab95b0104445326b9bd47f1cfe983765a3417038bb66c0433db37d0c17d90f45",
+    "docs/diagnostics-closure-20261026.md": "fa697d4d400af1615e670da0d7e378a23864d6dee30ddc29c52c61387b8e8b54",
+    "diagnostics/main-comparison-v1-plan/input-reference.json": "dc97174e09e0a3eb031ac4bfb3263077efca3c45ae87055ca3b6bac3fb9f0b33"
+  }
+}
