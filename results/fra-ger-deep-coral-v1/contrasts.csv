@@ -1,0 +1,13 @@
+condition,contrast,dataset,difference,improved,kind,primary,worsened
+mixed_full,deep_coral minus baseline,FRA,-0.003826697869624439,3,model,True,5
+mixed_full,deep_coral minus previous_small_mlp,FRA,-0.003826697869624439,3,model,False,5
+mixed_full,deep_coral minus logistic,FRA,-0.00821800293407142,4,model,False,4
+mixed_full,deep_coral minus baseline,GER,0.0012247740266590548,4,model,True,4
+mixed_full,deep_coral minus previous_small_mlp,GER,0.0012247740266590548,4,model,False,4
+mixed_full,deep_coral minus logistic,GER,-0.019385874518386643,2,model,False,6
+mixed_equal,deep_coral minus baseline,FRA,-0.00019296093085248434,4,model,True,4
+mixed_equal,deep_coral minus previous_small_mlp,FRA,-0.00019296093085248434,4,model,False,4
+mixed_equal,deep_coral minus logistic,FRA,0.026112314778532222,6,model,False,2
+mixed_equal,deep_coral minus baseline,GER,-0.007719773193364109,2,model,True,6
+mixed_equal,deep_coral minus previous_small_mlp,GER,-0.007719773193364109,2,model,False,6
+mixed_equal,deep_coral minus logistic,GER,-0.002160992512802898,2,model,False,6

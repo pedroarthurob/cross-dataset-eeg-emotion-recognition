@@ -1,0 +1,41 @@
+condition,contrast,dataset,difference,family,improved,kind,primary,regime,worsened
+,mixed_full minus fra_full,FRA,0.03415556637976674,logistic,6,mixing,True,full,2
+,mixed_full minus ger_full,FRA,0.07216834216892803,logistic,7,mixing,False,full,1
+,mixed_equal minus fra_equal,FRA,0.0013879962293467038,logistic,4,mixing,True,equal,4
+,mixed_equal minus ger_equal,FRA,0.042706353403123565,logistic,6,mixing,False,equal,2
+,mixed_full minus fra_full,GER,0.06354517465239748,logistic,6,mixing,False,full,2
+,mixed_full minus ger_full,GER,0.04741727306536937,logistic,7,mixing,True,full,1
+,mixed_equal minus fra_equal,GER,0.04004443163737676,logistic,7,mixing,False,equal,1
+,mixed_equal minus ger_equal,GER,0.023299004922745108,logistic,5,mixing,True,equal,3
+,mixed_full minus fra_full,FRA,0.045838450948941685,mlp,7,mixing,True,full,1
+,mixed_full minus ger_full,FRA,0.03933436911213935,mlp,7,mixing,False,full,1
+,mixed_equal minus fra_equal,FRA,0.040256524243383676,mlp,6,mixing,True,equal,2
+,mixed_equal minus ger_equal,FRA,0.0317758834966782,mlp,5,mixing,False,equal,3
+,mixed_full minus fra_full,GER,0.03017571794400835,mlp,5,mixing,False,full,3
+,mixed_full minus ger_full,GER,0.008176424725510223,mlp,4,mixing,True,full,4
+,mixed_equal minus fra_equal,GER,0.02953192294551011,mlp,5,mixing,False,equal,3
+,mixed_equal minus ger_equal,GER,0.00017527053221341737,mlp,4,mixing,True,equal,4
+fra_full,mlp minus selected logistic,FRA,-0.01607418963362193,,,model,,,
+fra_full,mlp minus selected logistic,GER,0.012758808163343432,,,model,,,
+ger_full,mlp minus selected logistic,FRA,0.028442667992341707,,,model,,,
+ger_full,mlp minus selected logistic,GER,0.01863019979481345,,,model,,,
+mixed_full,mlp minus selected logistic,FRA,-0.004391305064446981,,,model,,,
+mixed_full,mlp minus selected logistic,GER,-0.0206106485450457,,,model,,,
+fra_equal,mlp minus selected logistic,FRA,-0.012563252304652266,,,model,,,
+fra_equal,mlp minus selected logistic,GER,0.016071289372427862,,,model,,,
+ger_equal,mlp minus selected logistic,FRA,0.03723574561583007,,,model,,,
+ger_equal,mlp minus selected logistic,GER,0.0286825150710929,,,model,,,
+mixed_equal,mlp minus selected logistic,FRA,0.026305275709384707,,,model,,,
+mixed_equal,mlp minus selected logistic,GER,0.005558780680561211,,,model,,,
+fra_full,selected logistic minus prior C=1,FRA,0.023304268072543134,,,prior,,,
+fra_full,selected logistic minus prior C=1,GER,0.02056881896047632,,,prior,,,
+ger_full,selected logistic minus prior C=1,FRA,0.023819862582469806,,,prior,,,
+ger_full,selected logistic minus prior C=1,GER,0.00834360462439969,,,prior,,,
+mixed_full,selected logistic minus prior C=1,FRA,0.06422421310940246,,,prior,,,
+mixed_full,selected logistic minus prior C=1,GER,0.069148342533001,,,prior,,,
+fra_equal,selected logistic minus prior C=1,FRA,0.025044342592021623,,,prior,,,
+fra_equal,selected logistic minus prior C=1,GER,0.020303532061650767,,,prior,,,
+ger_equal,selected logistic minus prior C=1,FRA,0.023347718582595448,,,prior,,,
+ger_equal,selected logistic minus prior C=1,GER,0.007837576756949668,,,prior,,,
+mixed_equal,selected logistic minus prior C=1,FRA,0.03424277546281611,,,prior,,,
+mixed_equal,selected logistic minus prior C=1,GER,0.0434554351645617,,,prior,,,

@@ -1,0 +1,242 @@
+[
+  {
+    "path": "data/SEED-FRA/02-EEG-DE-features FRA/02-EEG-DE-features/eeg_used_1s/1_1.npz",
+    "bytes": 8386360,
+    "sha256": "c449d55c5077aadf11dc9213f88a503459c29ac1bb4f6525653a36f9c4c776dc"
+  },
+  {
+    "path": "data/SEED-FRA/02-EEG-DE-features FRA/02-EEG-DE-features/eeg_used_1s/1_2.npz",
+    "bytes": 8386360,
+    "sha256": "d637567ea35d6e70dc062120c7f3d516a3b46b13dc65ce48d5bfefa4d0215ec4"
+  },
+  {
+    "path": "data/SEED-FRA/02-EEG-DE-features FRA/02-EEG-DE-features/eeg_used_1s/1_3.npz",
+    "bytes": 8386360,
+    "sha256": "e9277b908a38ff9d06c6f770bd961c4f27ca975677906548b05a7ee00e5e6efe"
+  },
+  {
+    "path": "data/SEED-FRA/02-EEG-DE-features FRA/02-EEG-DE-features/eeg_used_1s/2_1.npz",
+    "bytes": 8386360,
+    "sha256": "95e2650ce4ce2ecb2f8399af989b3df55aaa4ac3f7ec897887b3590c9485f825"
+  },
+  {
+    "path": "data/SEED-FRA/02-EEG-DE-features FRA/02-EEG-DE-features/eeg_used_1s/2_2.npz",
+    "bytes": 8386360,
+    "sha256": "1772b0f4f07e8f9db0c8cfb1a5c917479b473b74164e44b14fc7c9d1b3a41541"
+  },
+  {
+    "path": "data/SEED-FRA/02-EEG-DE-features FRA/02-EEG-DE-features/eeg_used_1s/2_3.npz",
+    "bytes": 8386360,
+    "sha256": "6befb3af3fc7d2bc9c13661bd661241ccceb90520ead52903cedf1d91e300869"
+  },
+  {
+    "path": "data/SEED-FRA/02-EEG-DE-features FRA/02-EEG-DE-features/eeg_used_1s/3_1.npz",
+    "bytes": 8386360,
+    "sha256": "3d8a892bd42add78d13e4385c56a69fad8e1fd5e3c76975458846a4fd81818e4"
+  },
+  {
+    "path": "data/SEED-FRA/02-EEG-DE-features FRA/02-EEG-DE-features/eeg_used_1s/3_2.npz",
+    "bytes": 8386360,
+    "sha256": "b2156fc7bf2b6845df916033b0d40acd5c6a44f50f99386eb45c97b08027a0fe"
+  },
+  {
+    "path": "data/SEED-FRA/02-EEG-DE-features FRA/02-EEG-DE-features/eeg_used_1s/3_3.npz",
+    "bytes": 8386360,
+    "sha256": "6d8e3ab8129127f5ed6276c56f1a77095a3841ff7f394e222c9cf9bd040d32f7"
+  },
+  {
+    "path": "data/SEED-FRA/02-EEG-DE-features FRA/02-EEG-DE-features/eeg_used_1s/4_1.npz",
+    "bytes": 8386360,
+    "sha256": "0010527d61044ba03d9baa67e3c4f674603bf88155612e24545bee310398c677"
+  },
+  {
+    "path": "data/SEED-FRA/02-EEG-DE-features FRA/02-EEG-DE-features/eeg_used_1s/4_2.npz",
+    "bytes": 8386360,
+    "sha256": "9dbd715f1eddda9b4f77c0ddc117ff8f97ccc5ddd40a6d3ed6c1bfdc88e03a19"
+  },
+  {
+    "path": "data/SEED-FRA/02-EEG-DE-features FRA/02-EEG-DE-features/eeg_used_1s/4_3.npz",
+    "bytes": 8386360,
+    "sha256": "f65a6d7b64329736202adc49139ff3636b9314c84339bb915746378dc4c07122"
+  },
+  {
+    "path": "data/SEED-FRA/02-EEG-DE-features FRA/02-EEG-DE-features/eeg_used_1s/5_1.npz",
+    "bytes": 8386360,
+    "sha256": "80b6f302a30ebaa819a5abb3518af4cb0efc609b2bf12b05af154d9b17a2955c"
+  },
+  {
+    "path": "data/SEED-FRA/02-EEG-DE-features FRA/02-EEG-DE-features/eeg_used_1s/5_2.npz",
+    "bytes": 8386360,
+    "sha256": "60802db5d4001a5d7dc96bfddd1175d63db5c326c2ab419e2613d6dd73506c12"
+  },
+  {
+    "path": "data/SEED-FRA/02-EEG-DE-features FRA/02-EEG-DE-features/eeg_used_1s/5_3.npz",
+    "bytes": 8386360,
+    "sha256": "0a26efd37fd679727cf09ee2d19cbae5c4b124ba281b69af42ff8e17a25ccf3d"
+  },
+  {
+    "path": "data/SEED-FRA/02-EEG-DE-features FRA/02-EEG-DE-features/eeg_used_1s/6_1.npz",
+    "bytes": 8386360,
+    "sha256": "8ba99d9ee16525f53bdd4d9b540884cf4b7cfd673bfee229e635623aef54c0be"
+  },
+  {
+    "path": "data/SEED-FRA/02-EEG-DE-features FRA/02-EEG-DE-features/eeg_used_1s/6_2.npz",
+    "bytes": 8386360,
+    "sha256": "09bc2df8f0d9040837a7d6a9003ac3d4f4110f8fb6eb191d391593e383c9b035"
+  },
+  {
+    "path": "data/SEED-FRA/02-EEG-DE-features FRA/02-EEG-DE-features/eeg_used_1s/6_3.npz",
+    "bytes": 8386360,
+    "sha256": "283d3374fbc086e073a87e62441dfb8c2a7408d89cca4d6350f8de0ab34dceb2"
+  },
+  {
+    "path": "data/SEED-FRA/02-EEG-DE-features FRA/02-EEG-DE-features/eeg_used_1s/7_1.npz",
+    "bytes": 8386360,
+    "sha256": "38f65ee2cdc429746286617e797753ea2b0b46f864802151992091f7479ab774"
+  },
+  {
+    "path": "data/SEED-FRA/02-EEG-DE-features FRA/02-EEG-DE-features/eeg_used_1s/7_2.npz",
+    "bytes": 8386360,
+    "sha256": "fd6e1cd4491b0c00c99f5faf8622ede5d455dd27f95303a2b872b57e8e7d29a2"
+  },
+  {
+    "path": "data/SEED-FRA/02-EEG-DE-features FRA/02-EEG-DE-features/eeg_used_1s/7_3.npz",
+    "bytes": 8386360,
+    "sha256": "aa58380d7ec9c881ee2c28ccb2fd6d62f0f56ef8a259e0c73c4eaf02d50df162"
+  },
+  {
+    "path": "data/SEED-FRA/02-EEG-DE-features FRA/02-EEG-DE-features/eeg_used_1s/8_1.npz",
+    "bytes": 8386360,
+    "sha256": "fcce6c51e15033cd468373ebf83e19451b2f92a18d2019b863d95b8b5b0d5a04"
+  },
+  {
+    "path": "data/SEED-FRA/02-EEG-DE-features FRA/02-EEG-DE-features/eeg_used_1s/8_2.npz",
+    "bytes": 8386360,
+    "sha256": "dc240c45b821a431d61b228e7de72f46d07fa41e3a989ad9a550d04463000b31"
+  },
+  {
+    "path": "data/SEED-FRA/02-EEG-DE-features FRA/02-EEG-DE-features/eeg_used_1s/8_3.npz",
+    "bytes": 8386360,
+    "sha256": "3e9fcc030653a84c2564b72d9d1229c1b98fd43136223e3b24883934d87ec3e3"
+  },
+  {
+    "path": "data/SEED-FRA/French_information.xlsx",
+    "bytes": 16987,
+    "sha256": "8b73c3537b7f16c390a7a14e6d8a0a0c82c69a72d5f6fb8a4c48d9f602d70a6d"
+  },
+  {
+    "path": "data/SEED-FRA/02-EEG-DE-features FRA/02-EEG-DE-features/reading_eeg_feature.py",
+    "bytes": 1926,
+    "sha256": "28c80bb7d0f8e3526a2dbadd7db4e116cb846d3971b30d03f074fe8f51809b18"
+  },
+  {
+    "path": "data/SEED-GER/02-EEG-DE-features GER/02-EEG-DE-features/eeg_used_1s/1_1.npz",
+    "bytes": 8734680,
+    "sha256": "863fee22f921e69081cbb1b824907b1664b5645fade5aec46681a0ff31675cca"
+  },
+  {
+    "path": "data/SEED-GER/02-EEG-DE-features GER/02-EEG-DE-features/eeg_used_1s/1_2.npz",
+    "bytes": 8734680,
+    "sha256": "7eacabab0b2d6c7246897ddd11b2a6fd2e70d19c08d98127d6307cb0748c0f7c"
+  },
+  {
+    "path": "data/SEED-GER/02-EEG-DE-features GER/02-EEG-DE-features/eeg_used_1s/1_3.npz",
+    "bytes": 8734680,
+    "sha256": "700b90035511a721601ee5a4cec2cd80604f8b1648e9d0d0191112b612a63f88"
+  },
+  {
+    "path": "data/SEED-GER/02-EEG-DE-features GER/02-EEG-DE-features/eeg_used_1s/2_1.npz",
+    "bytes": 8734680,
+    "sha256": "386ce3074283243380e606455c46eb3a8d441bc16bbb7651880b55000cca42e6"
+  },
+  {
+    "path": "data/SEED-GER/02-EEG-DE-features GER/02-EEG-DE-features/eeg_used_1s/2_2.npz",
+    "bytes": 8734680,
+    "sha256": "85a13d45200e9a0c295cd7d24dd965983d83d8c130f2e2e9f68e9b7c3701a6d6"
+  },
+  {
+    "path": "data/SEED-GER/02-EEG-DE-features GER/02-EEG-DE-features/eeg_used_1s/2_3.npz",
+    "bytes": 8734680,
+    "sha256": "8edef5ad5b2aa9a1ef1b5c533668c417d27d6360c05716edccf2916643b0bfd8"
+  },
+  {
+    "path": "data/SEED-GER/02-EEG-DE-features GER/02-EEG-DE-features/eeg_used_1s/3_1.npz",
+    "bytes": 8734680,
+    "sha256": "6778c05cad6ce66606eae4f9079800ef10f50397ffdaef10775ffdae3a8e9989"
+  },
+  {
+    "path": "data/SEED-GER/02-EEG-DE-features GER/02-EEG-DE-features/eeg_used_1s/3_2.npz",
+    "bytes": 8734680,
+    "sha256": "4f506aefd41506bd7a9027822abeb9d6c2cac8271bc1b1f3ac19c3b5fe9a8c12"
+  },
+  {
+    "path": "data/SEED-GER/02-EEG-DE-features GER/02-EEG-DE-features/eeg_used_1s/3_3.npz",
+    "bytes": 8734680,
+    "sha256": "ea8af0cce6400ea190417e237f5cf50f6cbe49b7c7f78adf29ed26753b7a5719"
+  },
+  {
+    "path": "data/SEED-GER/02-EEG-DE-features GER/02-EEG-DE-features/eeg_used_1s/4_1.npz",
+    "bytes": 8734680,
+    "sha256": "feecbd840e9aef79cb9329420bc172f409f36f29bcfef3176afee18c84907964"
+  },
+  {
+    "path": "data/SEED-GER/02-EEG-DE-features GER/02-EEG-DE-features/eeg_used_1s/4_2.npz",
+    "bytes": 8734680,
+    "sha256": "b50296c4c619945dd249aceac1b8c2c131f3df2b5a0d1fedb8b14df34ded955f"
+  },
+  {
+    "path": "data/SEED-GER/02-EEG-DE-features GER/02-EEG-DE-features/eeg_used_1s/4_3.npz",
+    "bytes": 8734680,
+    "sha256": "8655f5430833082d372380ba5e9877f4205625d830b20bb6f4bdecc9d849adb7"
+  },
+  {
+    "path": "data/SEED-GER/02-EEG-DE-features GER/02-EEG-DE-features/eeg_used_1s/5_1.npz",
+    "bytes": 8734680,
+    "sha256": "398a5fa15548058307ff287f662783b30cc303daf1facf5c5020a0240edc51f7"
+  },
+  {
+    "path": "data/SEED-GER/02-EEG-DE-features GER/02-EEG-DE-features/eeg_used_1s/5_2.npz",
+    "bytes": 8734680,
+    "sha256": "d14fac6c6c81f418fa6c403a66ce8f851fe1152bd0ecb55f99b79699579e8e2d"
+  },
+  {
+    "path": "data/SEED-GER/02-EEG-DE-features GER/02-EEG-DE-features/eeg_used_1s/6_1.npz",
+    "bytes": 8734680,
+    "sha256": "fbf6e16c60e7a0abba069dc92a40cffbfe2a2b413c75f16c6643039534358ac6"
+  },
+  {
+    "path": "data/SEED-GER/02-EEG-DE-features GER/02-EEG-DE-features/eeg_used_1s/6_2.npz",
+    "bytes": 8734680,
+    "sha256": "a5c03cceb257829cb4deca940805c5fd1cb7616b7214a3035a996ed139c62b08"
+  },
+  {
+    "path": "data/SEED-GER/02-EEG-DE-features GER/02-EEG-DE-features/eeg_used_1s/7_1.npz",
+    "bytes": 8734680,
+    "sha256": "c8f1c2e1e388a25906fddf2cd31d3acaae0f69533fc0443282a1a39f541876a5"
+  },
+  {
+    "path": "data/SEED-GER/02-EEG-DE-features GER/02-EEG-DE-features/eeg_used_1s/7_2.npz",
+    "bytes": 8734680,
+    "sha256": "e3851aed4b4ec382461c0893234f1f156bb952cc4479317e3c5402891caac0e9"
+  },
+  {
+    "path": "data/SEED-GER/02-EEG-DE-features GER/02-EEG-DE-features/eeg_used_1s/8_1.npz",
+    "bytes": 8734680,
+    "sha256": "1ccfaec2b34e5a2d325d9c374921c943a981f8a17ee780758075e8754888c42c"
+  },
+  {
+    "path": "data/SEED-GER/02-EEG-DE-features GER/02-EEG-DE-features/eeg_used_1s/8_2.npz",
+    "bytes": 8734680,
+    "sha256": "7a64b96b6279b185298c3d6f9bf5f117d1f2bf2e589fe4b2c31739901b6debdd"
+  },
+  {
+    "path": "data/SEED-GER/German_information.xlsx",
+    "bytes": 19720,
+    "sha256": "2556494312e54f930b957b7794c45b8337395ac03c192daa165db6f50b146772"
+  },
+  {
+    "path": "data/SEED-GER/02-EEG-DE-features GER/02-EEG-DE-features/reading_eeg_feature.py",
+    "bytes": 1926,
+    "sha256": "53d704bea5c438b3751458260457de9307c4d77e02e18171d6fa4b3a2f34ba1f"
+  }
+]

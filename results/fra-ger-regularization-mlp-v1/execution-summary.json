@@ -1,0 +1,16 @@
+{
+  "fit_seconds_sum": 1929.4788609989191,
+  "completed_learned_fits": 432,
+  "final_models": 96,
+  "logistic_C_selected": {
+    "0.01": 5,
+    "0.0001": 17,
+    "1.0": 2
+  },
+  "mlp_decay_selected": {
+    "0.01": 16,
+    "0.001": 8
+  },
+  "mlp_epoch_min": 1,
+  "mlp_epoch_max": 30
+}

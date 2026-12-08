@@ -1,0 +1,26 @@
+[
+  {
+    "dataset": "FRA",
+    "condition": "fra_full",
+    "mean_training_person_BA": 0.9884162844763201,
+    "mean_test_person_BA": 0.41653362561330104
+  },
+  {
+    "dataset": "FRA",
+    "condition": "mixed_full",
+    "mean_training_person_BA": 0.8930608167931455,
+    "mean_test_person_BA": 0.4676561167071764
+  },
+  {
+    "dataset": "GER",
+    "condition": "ger_full",
+    "mean_training_person_BA": 0.933178793324059,
+    "mean_test_person_BA": 0.4114413710900273
+  },
+  {
+    "dataset": "GER",
+    "condition": "mixed_full",
+    "mean_training_person_BA": 0.9123078664488706,
+    "mean_test_person_BA": 0.42755993912768825
+  }
+]

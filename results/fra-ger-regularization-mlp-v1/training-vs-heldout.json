@@ -1,0 +1,58 @@
+[
+  {
+    "dataset": "FRA",
+    "condition": "fra_full",
+    "family": "logistic",
+    "mean_training_person_BA": 0.7470808570954195,
+    "mean_test_person_BA": 0.4400450897877666
+  },
+  {
+    "dataset": "FRA",
+    "condition": "fra_full",
+    "family": "mlp",
+    "mean_training_person_BA": 0.9388175300151268,
+    "mean_test_person_BA": 0.4239709001541446
+  },
+  {
+    "dataset": "FRA",
+    "condition": "mixed_full",
+    "family": "logistic",
+    "mean_training_person_BA": 0.6482201580153254,
+    "mean_test_person_BA": 0.4742006561675333
+  },
+  {
+    "dataset": "FRA",
+    "condition": "mixed_full",
+    "family": "mlp",
+    "mean_training_person_BA": 0.8253314571522224,
+    "mean_test_person_BA": 0.4698093511030863
+  },
+  {
+    "dataset": "GER",
+    "condition": "ger_full",
+    "family": "logistic",
+    "mean_training_person_BA": 0.8349658174350223,
+    "mean_test_person_BA": 0.40800699979171423
+  },
+  {
+    "dataset": "GER",
+    "condition": "ger_full",
+    "family": "mlp",
+    "mean_training_person_BA": 0.9193402803572953,
+    "mean_test_person_BA": 0.4266371995865277
+  },
+  {
+    "dataset": "GER",
+    "condition": "mixed_full",
+    "family": "logistic",
+    "mean_training_person_BA": 0.6827079699536772,
+    "mean_test_person_BA": 0.4554242728570836
+  },
+  {
+    "dataset": "GER",
+    "condition": "mixed_full",
+    "family": "mlp",
+    "mean_training_person_BA": 0.854147543167389,
+    "mean_test_person_BA": 0.4348136243120379
+  }
+]

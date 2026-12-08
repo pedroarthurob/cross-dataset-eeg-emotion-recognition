@@ -1,0 +1,29 @@
+{
+  "created_at": "2026-11-07T15:23:08-03:00",
+  "training_started": false,
+  "files": {
+    "diagnostics/fra-ger-regularization-mlp-v1/models-lock.json": "b121f5d6e34634eeb3b152f48f7d16bfee382a0669d5e20af962a5687d4ff287",
+    "experiments/fra_ger_deep_coral_v1/README.md": "7d9bde0957a257806adec4cfc4d645127fd7d62391f0283f637b3c1cc43e3669",
+    "experiments/fra_ger_deep_coral_v1/input-manifest.json": "742d0078c74f25f5dce87034ed5dcdd16f0a4d5bf82a9ada0fbfdf1c65fe209c",
+    "experiments/fra_ger_deep_coral_v1/protocol.json": "7fa075732213cbd6a51dfb7a971c53ec2fff36aa3d813a474c7435c277dbed5f",
+    "experiments/fra_ger_deep_coral_v1/run.py": "3a6f3dbafeac73fa0bed94e14f7e1e9c8c009b1aa882b4f7e4d171f0c3a806ad",
+    "experiments/fra_ger_deep_coral_v1/splits.json": "b908bb9f233c61a13440658f3033e65431897694623c78bdad9a00434964631e",
+    "experiments/fra_ger_deep_coral_v1/test_protocol.py": "4ab18a84584c348e68e3e2e19f3cb090604a2550916853918668fe9407cac85b",
+    "experiments/fra_ger_logistic_v1/README.md": "5d7bf28a7003cab3136b8eed56cf1462ad4c79af4f7b88c1120c323d038d049c",
+    "experiments/fra_ger_logistic_v1/design-lock.json": "2fd484974f366c9280c2eaa2ee9b5d9a05b128718a75f9405de76ae9293a5fc4",
+    "experiments/fra_ger_logistic_v1/input-manifest.json": "742d0078c74f25f5dce87034ed5dcdd16f0a4d5bf82a9ada0fbfdf1c65fe209c",
+    "experiments/fra_ger_logistic_v1/protocol.json": "9e04f78389d1cc9c0784b195073cebe4694e8870c425f244f9d3d312083b98a9",
+    "experiments/fra_ger_logistic_v1/run.py": "4a535f39a58fd75238093a7b54bb8f279337f2e694be9f71955dc32f4d8c04c5",
+    "experiments/fra_ger_logistic_v1/splits.json": "fec1fa1dc4436e285d50dd2ff68771893d7a453e88d7cdd624337f7016970b5d",
+    "experiments/fra_ger_logistic_v1/test_protocol.py": "3719ac6f412a3a73a40f3221c66a74dec896fcd04f96cca4687c1a16cb410323",
+    "experiments/fra_ger_regularization_mlp_v1/README.md": "b1f5e966bc15cc57f5ca53feb5882a86c59d768d480e0449fb2b9e4c09a35ba2",
+    "experiments/fra_ger_regularization_mlp_v1/design-lock.json": "99aac639f13f19e135e9734b19c2fd8c93d52745826fca5b15a5ded36bc50a4f",
+    "experiments/fra_ger_regularization_mlp_v1/input-manifest.json": "742d0078c74f25f5dce87034ed5dcdd16f0a4d5bf82a9ada0fbfdf1c65fe209c",
+    "experiments/fra_ger_regularization_mlp_v1/protocol.json": "9805e3374ab1d364475c12dd2cb5cc51c8313c200369ba1c2073b1d51faa48d1",
+    "experiments/fra_ger_regularization_mlp_v1/run.py": "394fdb46ffbba1c81940750c5c045f82898af54158d4a7c587f8cb4ca08a9f11",
+    "experiments/fra_ger_regularization_mlp_v1/splits.json": "b908bb9f233c61a13440658f3033e65431897694623c78bdad9a00434964631e",
+    "experiments/fra_ger_regularization_mlp_v1/test_protocol.py": "cc104f3bff44ff221a58d5c2cd372b8290c3aa51f75f99e53c641191abfcdf76",
+    "results/fra-ger-regularization-mlp-v1/results.json": "8da0cc1e882536c9c817fc4a482de6b8193bf288f3dd90e42e29f7f03c3812cb",
+    "tools/audit_received_eeg.py": "cf679e7a0cebe449ce0134c7b64c1d6e2ca85bcd41d7a66f02860b2a91ecf22a"
+  }
+}

@@ -1,0 +1,17 @@
+arm,candidate,condition,coral_weight,epoch,outer,validation_score
+baseline,0.01,mixed_full,0.0,2,0,0.45909966626220755
+deep_coral,0.01,mixed_full,10.0,2,0,0.4612454920984618
+baseline,0.01,mixed_equal,0.0,3,0,0.4585928500648173
+deep_coral,0.01,mixed_equal,10.0,3,0,0.45788521407928173
+baseline,0.001,mixed_full,0.0,1,1,0.45993662855939005
+deep_coral,0.01,mixed_full,10.0,1,1,0.4669398995892547
+baseline,0.001,mixed_equal,0.0,10,1,0.4628787618680169
+deep_coral,0.01,mixed_equal,0.1,10,1,0.46285035359013205
+baseline,0.01,mixed_full,0.0,11,2,0.4558677396416702
+deep_coral,0.01,mixed_full,1.0,21,2,0.45819812297540197
+baseline,0.01,mixed_equal,0.0,29,2,0.45300344539836934
+deep_coral,0.01,mixed_equal,10.0,29,2,0.45684008951076416
+baseline,0.01,mixed_full,0.0,1,3,0.440809604238101
+deep_coral,0.001,mixed_full,10.0,17,3,0.4435493038278347
+baseline,0.01,mixed_equal,0.0,30,3,0.43732077476976017
+deep_coral,0.001,mixed_equal,10.0,29,3,0.4451142707923772

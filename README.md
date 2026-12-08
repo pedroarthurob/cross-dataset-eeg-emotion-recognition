@@ -1,174 +1,112 @@
-# Comparing Machine Learning Models for EEG Emotion Recognition
+# Mistura Supervisionada de Bases de EEG no Reconhecimento de Emoções Independente de Participante (`SEED-FRA` e `SEED-GER`)
 
-## Overview
+Trabalho de Conclusão de Curso (TCC) — Ciência da Computação (UASC/UFCG)  
+**Aluno:** Pedro Arthur de Oliveira Barreto  
+**Orientador:** Prof. Eanes Torres Pereira
 
-This undergraduate thesis (TCC) investigates machine learning approaches for emotion recognition from EEG signals using DEAP and SEED. The work documents a local reproduction attempt and compares supervised training on DEAP, SEED, and their concatenation under participant-separated protocols.
+---
 
-The main comparison and a development-only robustness extension are complete. Joint training did not consistently improve the original held-out test. The extension found a small, heterogeneous benefit on SEED development participants. These results do not establish successful reproduction of the paper.
+## 1. Pergunta de pesquisa e escopo
 
-## Current results and project documentation
+Este estudo empírico de Aprendizado de Máquina investiga se **combinar dados de duas bases de EEG (`SEED-FRA` e `SEED-GER`) durante o treinamento melhora o reconhecimento de emoções em participantes inéditos**, em comparação com treinar apenas na própria base do participante avaliado.
 
-- [Resumo em português](docs/project-summary.md).
-- [Current main protocol](docs/main-comparison-current.md) and [complete main-comparison results](docs/main-comparison-v2-results-20261102.md).
-- [Development validation analysis](docs/main-comparison-v2-development-analysis-20261102.md).
-- [Repeated participant partitions: protocol](experiments/mixing_robustness_v1/README.md) and [results](docs/mixing-robustness-v1-results-20261102.md).
-- [Closure of reproduction diagnostics](docs/diagnostics-closure-20261026.md).
-- Machine-readable summaries are under `results/`. They contain aggregate evaluation metrics, not EEG signals, features, training examples, model weights, or per-window predictions.
-- [Publication scope and reproduction requirements](docs/publication.md).
+> **Nota importante de escopo:** este trabalho **não** realiza uma comparação causal entre culturas ou idiomas. Como os estímulos audiovisuais e idiomas diferem entre `SEED-FRA` e `SEED-GER`, as diferenças observadas não são atribuídas à cultura. O problema investigado é estritamente de **Aprendizado de Máquina sob mudança de domínio entre bases** (*multi-dataset supervised pooling*).
 
-**Datasets and training artifacts are not distributed here.** Obtain datasets through their providers and follow their terms. Runtime outputs belong in `diagnostics/`, which is ignored except for the small historical input fingerprint reference required by the frozen protocol. Existing protocol hashes describe the original local inputs; a clean clone needs the matching external inputs and the documented environment before preflight can pass.
+## 2. Por que a comparação é controlada e justa
 
-## Installation
+Para isolar o efeito da composição do conjunto de treinamento sem vazamento de dados:
 
-From the repository root, use Linux or WSL2, Python **3.10** (reference: 3.10.12), and an NVIDIA GPU with a CUDA-capable driver. The code requires CUDA.
+1. **Conjunto de teste idêntico:** modelos treinados somente em `FRA`, somente em `GER` e na mistura `FRA + GER` são avaliados exatamente nos **mesmos participantes inéditos assistindo aos mesmos filmes**. Apenas os dados de treinamento mudam.
+2. **Separação estrita por participante (4 divisões externas):** todas as sessões e janelas de uma mesma pessoa ficam juntas. Em cada uma das 4 divisões, 2 participantes `FRA` e 2 participantes `GER` ficam reservados para teste, de modo que todas as 16 pessoas são avaliadas exatamente uma vez fora do treino.
+3. **Sem vazamento de pré-processamento ou seleção:** padronização (`StandardScaler`), pesos de classe e escolha de hiperparâmetros/épocas (via validação cruzada interna por participante) usam exclusivamente os dados de desenvolvimento.
+4. **Controle de volume (`full` vs. `equal`):** além do regime com todos os trechos disponíveis (`full`), todas as composições são comparadas sob **volume igualado** (`equal`), com exatamente o mesmo número total de janelas de 1 s no treino (sendo metade `FRA` e metade `GER` na mistura). Isso separa o efeito da diversidade da mistura do simples aumento na quantidade de dados.
 
-```bash
-uv venv --python 3.10
-source .venv/bin/activate
-uv pip install --index-strategy unsafe-best-match -r requirements.txt
-python -c "import torch; print(torch.__version__, torch.version.cuda, torch.cuda.is_available())"
-```
+---
 
-Expect `2.3.1+cu121`, `12.1`, and `True`. Requirements pin PyTorch/CUDA and the numerical and plotting dependencies. For pip, replace the first command with `python3.10 -m venv .venv` and the install command with `python -m pip install -r requirements.txt`.
+## 3. Dados e representação
 
-## Datasets
+- **Bases:** `SEED-FRA` (8 participantes, 24 sessões, 80.880 janelas) e `SEED-GER` (8 participantes, 20 sessões, 70.200 janelas), totalizando **16 participantes, 44 sessões e 151.080 janelas de 1 segundo**.
+- **Atributos:** características de Entropia Diferencial (DE) pré-extraídas em **62 canais × 5 bandas de frequência** (`delta`, `theta`, `alpha`, `beta`, `gamma`) = **310 atributos por janela**.
+- **Tarefa:** classificação supervisionada de **3 classes** (`0` negativa, `1` neutra, `2` positiva).
+- **Métrica principal:** **acurácia balanceada por janela**, calculada individualmente para cada participante e depois promediada entre os 8 participantes de cada base. O classificador majoritário tem referência de **33,33%**.
 
-- [DEAP (official)](https://www.eecs.qmul.ac.uk/mmv/datasets/deap/download.html): obtain the preprocessed Python release (`s01.dat`–`s32.dat`, 128 Hz).
-- [SEED (official)](https://bcmi.sjtu.edu.cn/home/seed/): obtain the 200 Hz EEG `.mat` files and `label.mat`. Map session filenames to `X_1.mat`, `X_2.mat`, and `X_3.mat` for participants `X=1..15`, preserving session order and contents.
-- [DEAP on Kaggle](https://www.kaggle.com/datasets/manh123df/deap-dataset): the **third-party mirror** used when the official page was unavailable. Follow the dataset providers' access and usage terms.
+---
 
-Download the mirror archive and extract without overwriting existing participants:
+## 4. Resumo dos resultados (4 etapas experimentais)
 
-```bash
-mkdir -p data/DEAP
-curl --fail --location --output data/deap-dataset.zip \
-  https://www.kaggle.com/api/v1/datasets/download/manh123df/deap-dataset
-unzip -j -n data/deap-dataset.zip '*.dat' -d data/DEAP/
-```
+Todas as etapas seguiram protocolos congelados antes da avaliação final e passaram por auditoria independente de isolamento, padronização e reprodução das previsões.
 
-If Kaggle requires authentication, download the ZIP through its website. Expected layout:
+### 4.1 Comparação principal: acurácia balanceada média por pessoa (%)
+
+| Modelo / Etapa | Regime | Teste FRA: só FRA | Teste FRA: só GER | Teste FRA: **FRA+GER** | Δ FRA (Mistura − FRA) | Teste GER: só FRA | Teste GER: só GER | Teste GER: **FRA+GER** | Δ GER (Mistura − GER) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **1. Logística fixa (`C=1`)** | `full` | 41,67 | 37,82 | **41,00** | −0,68 pp (3/8) | 37,13 | 39,97 | **38,63** | −1,34 pp (4/8) |
+| **1. Logística fixa (`C=1`)** | `equal` | 41,85 | 37,88 | **41,07** | −0,78 pp (3/8) | 37,11 | 40,03 | **38,80** | −1,23 pp (5/8) |
+| **2A. Logística selecionada** | `full` | 44,00 | 40,20 | **47,42** | **+3,42 pp** (6/8) | 39,19 | 40,80 | **45,54** | **+4,74 pp** (7/8) |
+| **2A. Logística selecionada** | `equal` | 44,35 | 40,22 | **44,49** | +0,14 pp (4/8) | 39,14 | 40,81 | **43,14** | +2,33 pp (5/8) |
+| **2B. MLP pequena (`64`)** | `full` | 42,40 | 43,05 | **46,98** | **+4,58 pp** (7/8) | 40,46 | 42,66 | **43,48** | +0,82 pp (4/8) |
+| **2B. MLP pequena (`64`)** | `equal` | 43,09 | 43,94 | **47,12** | **+4,03 pp** (6/8) | 40,75 | 43,68 | **43,70** | +0,02 pp (4/8) |
+| **3. MLP maior (`128→64`)** | `full` | 41,65 | 43,50 | **46,77** | +5,11 pp (7/8) | 40,33 | 41,14 | **42,76** | +1,61 pp (5/8) |
+| **3. MLP maior (`128→64`)** | `equal` | 43,21 | 43,49 | **47,08** | +3,87 pp (7/8) | 42,15 | 40,76 | **43,12** | +2,35 pp (5/8) |
+
+*Notas: `full` = todos os trechos disponíveis; `equal` = mesmo número total de janelas no treino. Os valores entre parênteses indicam quantos dos 8 participantes melhoraram com a mistura. Nas MLPs, reporta-se a média de 3 sementes por participante antes da média entre pessoas. Baseline majoritário = 33,33%.*
+
+![Comparação de regularização e rede pequena em FRA e GER](results/fra-ger-regularization-mlp-v1/comparison.png)
+
+### 4.2 Etapa 4: Alinhamento de covariância com Deep CORAL (sobre a MLP pequena na mistura)
+
+| Teste e Regime | MLP pequena (sem alinhamento) | MLP pequena + Deep CORAL | Diferença (CORAL − Controle) | Intervalo descritivo 95% | Melhoraram |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **FRA — `full`** | 46,98% | 46,60% | −0,38 pp | [−1,77; +0,90] | 3/8 |
+| **FRA — `equal`** | 47,12% | 47,10% | −0,02 pp | [−0,89; +0,97] | 4/8 |
+| **GER — `full`** | 43,48% | 43,60% | +0,12 pp | [−1,13; +1,43] | 4/8 |
+| **GER — `equal`** | 43,70% | 42,93% | −0,77 pp | [−2,05; +0,15] | 2/8 |
+
+![Efeito do alinhamento Deep CORAL em FRA e GER](results/fra-ger-deep-coral-v1/comparison.png)
+
+---
+
+## 5. Principais achados
+
+1. **A mistura não gera ganho automático:** sem ajuste de regularização (`C=1`), a regressão logística sofreu forte sobreajuste (~99% no treino vs. ~40–42% no teste) e a mistura teve desempenho ligeiramente inferior ao treino isolado.
+2. **A regularização destrava ganhos seletivos com a mistura:** selecionando regularização mais forte em validação por participante (`C=0,0001` escolhido em 17/24 divisões), a mistura superou o treino isolado nas duas bases no regime `full` (+3,42 pp no FRA e +4,74 pp no GER).
+3. **O benefício depende da base, do modelo e do volume:** sob volume igualado (`equal`), o ganho da MLP pequena manteve-se no FRA (+4,03 pp, 6/8 participantes), mas foi praticamente nulo no GER (+0,02 pp).
+4. **Mais capacidade ou alinhamento Deep CORAL não superaram modelos mais simples:** tanto a MLP maior (`310→128→64→3`, até 60 épocas) quanto a penalização Deep CORAL ficaram abaixo ou empatadas com a MLP pequena e a logística regularizada nas misturas.
+
+---
+
+## 6. Estrutura do repositório
 
 ```text
-data/
-├── DEAP/
-│   ├── s01.dat ... s32.dat
-│   └── preprocessed/  # PSD_sub_XX.npy, DE_sub_XX.npy,
-│                      # labels_sub_XX.npy, Data_Orig_sub_XX.npy
-└── SEED/
-    ├── label.mat
-    ├── 1_1.mat ... 15_3.mat
-    └── preprocessed/  # Same prefixes; participant IDs 1..15
+docs/
+├── received-eeg-audit-20261106.md                   # Auditoria das planilhas, canais e NPZ recebidos
+├── fra-ger-logistic-v1-results-20261106.md          # Etapa 1: Regressão logística fixa (C=1)
+├── fra-ger-logistic-training-gap-20261107.md        # Diagnóstico de sobreajuste treino vs. teste
+├── fra-ger-regularization-mlp-v1-results-20261107.md# Etapa 2: Regularização selecionada + MLP pequena
+├── fra-ger-larger-mlp-v1-results-20261107.md        # Etapa 3: MLP maior (128-64)
+└── fra-ger-deep-coral-v1-results-20261107.md        # Etapa 4: Alinhamento Deep CORAL
+experiments/
+├── fra_ger_logistic_v1/                             # Código, protocolo, splits e testes da Etapa 1
+├── fra_ger_regularization_mlp_v1/                   # Código, protocolo, splits e testes da Etapa 2
+├── fra_ger_larger_mlp_v1/                           # Código, protocolo e testes da Etapa 3
+└── fra_ger_deep_coral_v1/                           # Código, protocolo e testes da Etapa 4
+results/
+├── fra-ger-logistic-v1/                             # Métricas (CSV/JSON) e gráficos da Etapa 1
+├── fra-ger-regularization-mlp-v1/                   # Métricas (CSV/JSON) e gráficos da Etapa 2
+├── fra-ger-larger-mlp-v1/                           # Métricas (CSV/JSON) e gráficos da Etapa 3
+└── fra-ger-deep-coral-v1/                           # Métricas (CSV/JSON) e gráficos da Etapa 4
+tools/
+└── audit_received_eeg.py                            # Leitor seguro das planilhas e arquivos NPZ
+references/
+└── references.bib                                   # Referências bibliográficas em BibTeX
 ```
 
-## Recovered DEAP labels: recommended reproduction path
+## 7. Reprodutibilidade e dados
 
-The Kaggle DAT labels disagree with the participant ratings metadata. Recovery
-completed on 24 October 2026: all 1,280 trial ratings were reconstructed, affecting
-426 trials / 24,708 windows. EEG, PSD, DE, historical labels and prior results
-are preserved. The version lives in `data/DEAP/recovered-labels-v1/`, with the
-source spreadsheet, trial/window labels and a hash manifest.
+Os conjuntos de dados brutos/pré-extraídos (`SEED-FRA` e `SEED-GER`) **não são distribuídos neste repositório** por restrições de licença dos autores originais (BCMI/SJTU). Para reproduzir os experimentos localmente:
 
-Use the recovered version explicitly for the next reproduction:
+1. Obtenha `SEED-FRA` e `SEED-GER` junto ao [laboratório BCMI/SJTU](https://bcmi.sjtu.edu.cn/home/seed/) e posicione-os em `data/SEED-FRA/` e `data/SEED-GER/`.
+2. Instale o ambiente Python 3.10 com `requirements.txt` (PyTorch/CUDA + scikit-learn).
+3. Consulte o `README.md` de cada diretório em `experiments/fra_ger_*/` para executar testes unitários, `preflight` e treinamento.
 
-```bash
-python recover_deap.py --verify
-python reproduce.py --deap-recovery data/DEAP/recovered-labels-v1 \
-  --report diagnostics/deap-recovery-20261024/preflight.json
-```
-
-Neither command starts training. See the [recovery and reproduction guide](docs/deap-recovery.md)
-for the full-run commands, separate output directories, resumption and rebuilding
-the recovery. The recovered labels are verified against the audited metadata;
-official authentication of all EEG signals remains pending. The label problem
-is addressed. Both full runs finished on 24 October 2026: [results and interpretation](docs/reproduction-recovered-results.md). Balanced accuracy remained near 50% in both directions, so useful cross-dataset performance has not been reproduced.
-The [25 October investigation](docs/investigation-20261025.md) documents controlled classifier/channel experiments, the actual loss-gradient audit, and reconciliation of every SEED trial and preprocessed label.
-Further controls cover [differentiable prototype losses](docs/prototype-control-20261025.md). A [historical SEED protocol audit](docs/historical-seed-protocol-20261025.md) found that the November 2024 loader selected **negative and neutral**, exactly matching the paper's reported 99,630 windows. This historical task must not be presented as negative-versus-positive recognition.
-
-Running `reproduce.py` without a label option still uses the **historical labels**.
-Keep that path for historical comparisons. Do not rerun signal preprocessing
-to apply the recovery, and do not resume an old-label checkpoint as a recovered run.
-
-## Usage
-
-Run from the repository root with the environment activated. Process one DEAP participant at a time; valid existing outputs are skipped, partial outputs stop with an error, and original data are preserved. SEED is not required:
-
-```bash
-python preprocess_deap.py --subject 02
-```
-
-Process all locally available DEAP participants, skipping validated existing outputs:
-
-```bash
-python -u preprocess_deap.py --all
-```
-
-The batch continues after individual failures and exits with an error listing failed participants. Rerun the same command to resume; incomplete outputs are preserved for manual review.
-
-For SEED, process all 15 participants with live progress and a saved log:
-
-```bash
-set -o pipefail
-python -u preprocess_seed.py --all 2>&1 | tee -a preprocess_seed.log
-```
-
-Use `--subject 1` to process only participant 1. SEED uses 400-sample windows
-and a 200-sample step, preserving the original filtering, frequency bands,
-200-point FFT and labels. Results are written directly to disk-backed `.npy`
-arrays; only a small batch of windows is sent to the GPU. The default batch
-size is 32; use `--batch-size 8` to reduce GPU memory further. Progress includes session,
-trial, participant window count, elapsed time, and estimated remaining time for
-the current participant, plus peak allocated and reserved CUDA memory.
-Four outputs are validated before publication. Complete,
-valid participants are skipped on rerun; partial outputs are preserved for review.
-Raw MATLAB inputs are preserved. Ctrl+C interrupts the run; rerun to resume from
-the first unfinished participant.
-
-The reproduction launcher checks the complete datasets without starting training:
-
-```bash
-python reproduce.py --deap-recovery data/DEAP/recovered-labels-v1 \
-  --report diagnostics/deap-recovery-20261024/preflight.json
-```
-
-See the [reproduction preparation guide](docs/reproduction.md) before starting a
-long run. It records differences between the paper and published code, the
-explicit `--start` command, checkpoints, resumption and full PC-TTA evaluation.
-The first full runs in both directions completed. Results: [SEED → DEAP](docs/reproduction-results.md) and
-[DEAP → SEED](docs/reproduction-deap-to-seed.md). The subsequent [audit](docs/audit-20261018.md) records
-label-reference discrepancies, phase diagnostics, channel alignment and controlled experiments.
-Exact agreement with the paper is not claimed; training requires explicit `--start`.
-
-Before a full experiment, run the bounded source training check:
-
-```bash
-python -u smoke_train.py
-```
-
-This checks 32 optimizer steps, target input compatibility and checkpoint reload.
-SEED neutral samples are excluded at loading; negative/positive labels are mapped
-to `0`/`1` for the two-class model without rewriting datasets. See
-[training validation](docs/training-validation.md) for the recorded check,
-output artifacts, evaluation protocol and remaining adaptation checks.
-
-To run a bounded SEED → DEAP adaptation check through the existing training
-and clustering phases:
-
-```bash
-mkdir -p diagnostics
-set -o pipefail
-python -u main.py --smoke-adaptation 2>&1 | tee diagnostics/adaptation-smoke.log
-```
-
-See [adaptation validation](docs/adaptation-smoke.md) for the configuration,
-checkpoints and measured results. The check confirmed target-gradient updates;
-accuracy decreased on the inspected subset. It stops before test-time augmentation.
-
-**Historical bounded-check status:** the source/adaptation checks above are earlier diagnostic steps. Full local reproduction and the separate supervised comparison were subsequently completed; consult the current results linked above. The published performance was not reproduced. Both datasets must be complete; Git LFS pointer files are not usable data.
-
-## References
-
-The current baseline builds on Md Niaz Imtiaz and Naimul Khan, *Enhanced cross-dataset electroencephalogram-based emotion recognition using unsupervised domain adaptation*, Computers in Biology and Medicine, 184 (2025), 109394. [Paper](https://doi.org/10.1016/j.compbiomed.2024.109394) · [Source repository](https://github.com/RyersonMultimediaLab/EmotionRecognitionUDA). Credit for that method and its original implementation belongs to its authors.
-
-## Citation
-
-The bibliographic reference for this TCC and any resulting publication will be added here after publication, together with the full methodology and experimental results.
+*Nota de histórico:* experimentos exploratórios iniciais envolvendo `DEAP` e `SEED` (reprodução de UDA e comparação binária em PSD) foram preservados em branch de arquivo separado para manter este repositório focado no estudo final do TCC.

@@ -1,0 +1,180 @@
+{
+  "id": "fra-ger-deep-coral-v1",
+  "prepared_on": "2026-11-07",
+  "authorization": "User requested small net with and without Deep CORAL, participant validation, existing controls",
+  "exploratory": true,
+  "prior_test_results_already_seen": true,
+  "conditions": [
+    "mixed_full",
+    "mixed_equal"
+  ],
+  "features": {
+    "representation": "provider DE, 1s only",
+    "bands": [
+      "delta",
+      "theta",
+      "alpha",
+      "beta",
+      "gamma"
+    ],
+    "channels": [
+      "FP1",
+      "FPZ",
+      "FP2",
+      "AF3",
+      "AF4",
+      "F7",
+      "F5",
+      "F3",
+      "F1",
+      "FZ",
+      "F2",
+      "F4",
+      "F6",
+      "F8",
+      "FT7",
+      "FC5",
+      "FC3",
+      "FC1",
+      "FCZ",
+      "FC2",
+      "FC4",
+      "FC6",
+      "FT8",
+      "T7",
+      "C5",
+      "C3",
+      "C1",
+      "CZ",
+      "C2",
+      "C4",
+      "C6",
+      "T8",
+      "TP7",
+      "CP5",
+      "CP3",
+      "CP1",
+      "CPZ",
+      "CP2",
+      "CP4",
+      "CP6",
+      "TP8",
+      "P7",
+      "P5",
+      "P3",
+      "P1",
+      "PZ",
+      "P2",
+      "P4",
+      "P6",
+      "P8",
+      "PO7",
+      "PO5",
+      "PO3",
+      "POZ",
+      "PO4",
+      "PO6",
+      "PO8",
+      "CB1",
+      "O1",
+      "OZ",
+      "O2",
+      "CB2"
+    ],
+    "flatten": "band-major",
+    "dimensions": 310
+  },
+  "classes": {
+    "0": "negative",
+    "1": "neutral",
+    "2": "positive"
+  },
+  "environment": {
+    "python": "3.10.12",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "scikit-learn": "1.5.2",
+    "joblib": "1.6.0",
+    "threadpoolctl": "3.8.0",
+    "torch": "2.3.1+cu121"
+  },
+  "logistic_candidates_C": [
+    0.0001,
+    0.01,
+    1.0
+  ],
+  "mlp_candidates_weight_decay": [
+    0.01,
+    0.001
+  ],
+  "inner_seeds": [
+    8,
+    18
+  ],
+  "final_seeds": [
+    8,
+    18,
+    28
+  ],
+  "max_epochs": 30,
+  "mlp": {
+    "dimensions": [
+      310,
+      64,
+      3
+    ],
+    "dropout": 0.3,
+    "lr": 0.001,
+    "batch_size": 512
+  },
+  "logistic": {
+    "C": 1.0,
+    "solver": "lbfgs",
+    "penalty": "l2",
+    "fit_intercept": true,
+    "tol": 0.0001,
+    "max_iter": 2000,
+    "random_state": 2026110601
+  },
+  "tie_tolerance": 1e-06,
+  "bootstrap_seed": 2026110702,
+  "selection": "equal mean of per-base mean participant validation BA across both inner folds and seeds",
+  "epoch_selection": "one common epoch/configuration per outer fold and condition; earliest epoch on tie",
+  "budget": {
+    "selection": 256,
+    "final": 48,
+    "total_learned": 304
+  },
+  "stop_rule": "report complete grid; no test-driven expansion",
+  "limitations": [
+    "8 people per base; shared stimuli and overlapping fold training sets",
+    "Exact provider DE extraction not fully recovered",
+    "Exploratory; not causal culture/language evidence; not comparable to old binary PSD scores",
+    "Extension motivated after seeing prior scores; same outer participants",
+    "Only 3 people/base in each inner validation fold; selected configurations may be unstable",
+    "CORAL arm searches 6 configurations versus 2 for baseline",
+    "Supervised mixture with covariance regularization; not unsupervised target adaptation",
+    "Alignment may remove emotion information or change hidden feature scale"
+  ],
+  "arms": [
+    "baseline",
+    "deep_coral"
+  ],
+  "coral_lambdas": [
+    0.1,
+    1.0,
+    10.0
+  ],
+  "coral": {
+    "layer": "64 hidden activations after ReLU before dropout",
+    "covariance_ddof": 1,
+    "loss": "squared Frobenius covariance difference divided by 4*d*d",
+    "labels": "classification uses labeled FRA and GER training people only",
+    "incomplete_domain_batch": "classification only; counted",
+    "reference": "https://arxiv.org/html/1607.01719v1 sections 3.1 and 3.2"
+  },
+  "references": {
+    "results": "results/fra-ger-regularization-mlp-v1/results.json",
+    "sha256": "8da0cc1e882536c9c817fc4a482de6b8193bf288f3dd90e42e29f7f03c3812cb"
+  }
+}

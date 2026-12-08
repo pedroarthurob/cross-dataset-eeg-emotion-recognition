@@ -1,0 +1,9 @@
+dataset,regime,contrast,primary,difference,n_people,improved,worsened
+FRA,full,mixed_full minus fra_full,True,-0.006764378657092583,8,3,5
+FRA,full,mixed_full minus ger_full,False,0.031763991641995386,8,6,2
+FRA,equal,mixed_equal minus fra_equal,True,-0.007810436641447781,8,3,5
+FRA,equal,mixed_equal minus ger_equal,False,0.031811296522902904,8,6,2
+GER,full,mixed_full minus fra_full,False,0.0149656510798728,8,6,2
+GER,full,mixed_full minus ger_full,True,-0.013387464843231937,8,4,4
+GER,equal,mixed_equal minus fra_equal,False,0.01689252853446583,8,6,2
+GER,equal,mixed_equal minus ger_equal,True,-0.012318853484866922,8,5,3
